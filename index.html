@@ -105,7 +105,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-2);font-size:13px;font-weight:600;color:var(--muted)}
 .pill .dot{width:22px;height:22px;border-radius:50%;background:var(--dream);display:grid;place-items:center}
 .pill .dot svg{width:11px;height:11px}
-.hero h1{font-size:clamp(44px,6.6vw,96px);margin:24px 0 0}
+.hero h1{font-size:clamp(40px,4.7vw,72px);margin:24px 0 0}
 .hero h1 .line{display:block;white-space:nowrap;padding:0 .08em .04em 0}
 .hero h1 .line>span{display:inline-block;opacity:0;transform:translateY(30%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
 .hero h1 .line:nth-child(2)>span{animation-delay:.08s}
@@ -278,6 +278,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;position:relative;ov
 /* ---------- responsive ---------- */
 @media (max-width:1020px){
   .hero-grid{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(32px,8.2vw,80px)}
   .stack{height:420px;max-width:560px;width:100%;margin:10px auto 0}
   .stack .card{width:210px}
   .stack .c3{top:190px}
@@ -376,9 +377,8 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;position:relative;ov
     <div>
       <span class="pill"><span class="dot"><svg><use href="#star"/></svg></span>Independent Roblox game studio</span>
       <h1 class="display">
-        <span class="line"><span>We build</span></span>
-        <span class="line"><span class="outline">to grow</span></span>
-        <span class="line"><span class="grad">tenfold</span></span>
+        <span class="line"><span>We build.</span></span>
+        <span class="line"><span class="grad">Millions play.</span></span>
       </h1>
       <p class="lead">Tenfold designs, develops and runs Roblox games end to end — from the first prototype to live updates for players around the world.</p>
       <div class="hero-cta">
