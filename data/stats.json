@@ -1,44 +1,44 @@
 {
-  "updatedAt": "2026-12-07T22:12:41Z",
+  "updatedAt": "2026-12-15T05:47:40Z",
   "games": {
     "8585667092": {
-      "visits": 1385834,
-      "favorites": 4893,
+      "visits": 1387748,
+      "favorites": 4895,
       "playing": 0,
       "upVotes": 2755,
       "downVotes": 684
     },
     "9916557889": {
-      "visits": 184763,
-      "favorites": 296,
+      "visits": 184770,
+      "favorites": 295,
       "playing": 0,
       "upVotes": 117,
       "downVotes": 55
     },
     "10319306193": {
-      "visits": 142920,
-      "favorites": 417,
+      "visits": 142944,
+      "favorites": 416,
       "playing": 0,
       "upVotes": 73,
       "downVotes": 29
     },
     "10768504535": {
-      "visits": 31497,
+      "visits": 31526,
       "favorites": 86,
       "playing": 0,
       "upVotes": 6,
       "downVotes": 1
     },
     "10770538710": {
-      "visits": 27308,
-      "favorites": 73,
-      "playing": 0,
+      "visits": 27920,
+      "favorites": 75,
+      "playing": 1,
       "upVotes": 11,
       "downVotes": 4
     },
     "10619460800": {
       "visits": 13870,
-      "favorites": 49,
+      "favorites": 48,
       "playing": 0,
       "upVotes": 10,
       "downVotes": 7
@@ -51,15 +51,15 @@
       "downVotes": 1
     },
     "10774546125": {
-      "visits": 39666,
-      "favorites": 730,
+      "visits": 40938,
+      "favorites": 750,
       "playing": 0,
       "upVotes": 36,
       "downVotes": 14
     },
     "9378596381": {
-      "visits": 11546,
-      "favorites": 65,
+      "visits": 11547,
+      "favorites": 64,
       "playing": 0,
       "upVotes": 25,
       "downVotes": 5
@@ -72,15 +72,15 @@
       "downVotes": 3
     },
     "10773640095": {
-      "visits": 3874,
-      "favorites": 25,
+      "visits": 3879,
+      "favorites": 24,
       "playing": 0,
       "upVotes": 8,
       "downVotes": 7
     },
     "10769914290": {
       "visits": 2386,
-      "favorites": 15,
+      "favorites": 14,
       "playing": 0,
       "upVotes": 5,
       "downVotes": 2
