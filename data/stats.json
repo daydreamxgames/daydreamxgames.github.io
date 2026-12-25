@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T18:56:29Z",
+  "updatedAt": "2026-12-25T18:57:15Z",
   "games": {
     "8585667092": {
       "visits": 1389528,
@@ -95,7 +95,7 @@
     "10769628175": {
       "visits": 31316,
       "favorites": 820,
-      "playing": 136,
+      "playing": 135,
       "upVotes": 24,
       "downVotes": 25
     }
