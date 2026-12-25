@@ -1,6 +1,6 @@
 """Fetch public Roblox stats for every Tenfold game and write data/stats.json.
 
-Runs weekly in GitHub Actions (.github/workflows/update-stats.yml). Uses only the
+Runs every 30 minutes in GitHub Actions (.github/workflows/update-stats.yml). Uses only the
 Python standard library and Roblox's public, no-login APIs.
 
 The list of games lives in data/games.json (universe ID -> name). Add a game there

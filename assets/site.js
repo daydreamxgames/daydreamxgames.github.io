@@ -13,11 +13,13 @@ const GAMES = [
   {u:8585667092,  p:84994213239994,  n:"A Monorail Ride",              g:"Obby",          v:1378289, f:4884, s:"A-Monorail-Ride"},
   {u:9916557889,  p:86053795421622,  n:"Hunt a Brainrot",              g:"Simulator",     v:184735,  f:297,  s:"Hunt-A-Brainrot"},
   {u:10319306193, p:139648596178872, n:"Merge a TNT",                  g:"Merge & Idle",  v:142277,  f:416,  s:"Merge-a-TNT"},
+  {u:10782162466, p:113885513346886, n:"SkyPvP",                       g:"Combat",        v:62481,   f:114,  s:"SkyPvP", badge:"New"},
+  {u:10774546125, p:75588506525233,  n:"Eat the Giant Cheese",         g:"Simulator",     v:41328,   f:272,  s:"Eat-the-Giant-Cheese"},
+  {u:10769628175, p:75222146541912,  n:"Pinocchio",                    g:"Horror",        v:31288,   f:820,  s:"PINOCCHIO", badge:"New"},
   {u:10768504535, p:110792173847365, n:"Verity Backrooms: No Escape",  g:"Horror",        v:30889,   f:84,   s:"Verity-Backrooms-No-Escape"},
   {u:10770538710, p:127463583969828, n:"Glove Battles",                g:"Combat",        v:26228,   f:70,   s:"Glove-Battles"},
   {u:10619460800, p:133710219148575, n:"Idle Pong Balls",              g:"Merge & Idle",  v:13870,   f:49,   s:"Idle-Pong-Balls"},
   {u:10766831071, p:128411887206110, n:"Build & Destroy",              g:"Simulator",     v:12392,   f:59,   s:"Build-Destroy"},
-  {u:10774546125, p:75588506525233,  n:"Eat the Giant Cheese",         g:"Simulator",     v:12329,   f:272,  s:"Eat-the-Giant-Cheese", badge:"New"},
   {u:9378596381,  p:125925064997115, n:"Countries",                    g:"Obby",          v:11546,   f:65,   s:"Countries"},
   {u:10764652629, p:93988446378800,  n:"Slime Defense",                g:"Tower Defense", v:9890,    f:210,  s:"Slime-Defense"},
   {u:10773640095, p:112130395459413, n:"Shred a Million",              g:"Simulator",     v:3154,    f:22,   s:"Shred-a-Million", badge:"New"},
@@ -36,24 +38,25 @@ grid.innerHTML = GAMES.map(g=>`
     <span class="play"><svg><use href="#play"/></svg></span>
     <div class="info">
       <img class="icon" src="assets/games/${g.u}-icon.webp" alt="" loading="lazy">
-      <div><h3>${g.n}</h3><div class="sub"><span><svg><use href="#eye"/></svg><span data-visits="${g.u}">${fmt(g.v)}</span> visits</span><span><svg><use href="#heart"/></svg><span data-favs="${g.u}">${fmt(g.f)}</span></span></div></div>
+      <div><h3>${g.n}</h3><div class="sub"><span><svg><use href="#eye"/></svg><span data-visits="${g.u}">${fmt(g.v)}</span> visits</span><span><svg><use href="#heart"/></svg><span data-favs="${g.u}">${fmt(g.f)}</span></span><span class="ccu"><i class="live"></i><span data-ccu="${g.u}">–</span> CCU</span></div></div>
     </div>
   </a>`).join('');
 
-/* ----- live stats: data/stats.json is refreshed weekly by GitHub Actions ----- */
+/* ----- live stats: data/stats.json is refreshed about every 30 minutes by GitHub Actions ----- */
 async function loadStats(){
   try{
     const st = await fetch('data/stats.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null);
-    let visits=0, favs=0;
+    let visits=0, favs=0, ccu=0;
     for(const g of GAMES){
       const s = st && st.games && st.games[g.u];
-      if(s){ g.v=s.visits; g.f=s.favorites; }
+      if(s){ g.v=s.visits; g.f=s.favorites; ccu+=s.playing; const c=$(`[data-ccu="${g.u}"]`); c.textContent=fmt(s.playing); c.parentElement.classList.toggle('on',s.playing>0); }
       visits+=g.v; favs+=g.f;
       const v=$(`[data-visits="${g.u}"]`), f=$(`[data-favs="${g.u}"]`);
       if(v) v.textContent=fmt(g.v);
       if(f) f.textContent=fmt(g.f);
       if(g.u===8585667092){
         $('#kpiVisits').textContent=fmt(g.v); $('#kpiFavs').textContent=fmt(g.f);
+        if(s) $('#kpiCcu').textContent=fmt(s.playing);
         if(s && s.upVotes+s.downVotes>0) $('#kpiRate').textContent=Math.round(100*s.upVotes/(s.upVotes+s.downVotes))+'%';
       }
     }
@@ -61,11 +64,13 @@ async function loadStats(){
     if(hv) hv.dataset.count=(Math.floor(visits/1e5)/10).toFixed(1);
     if(hf) hf.dataset.count=(Math.floor(favs/100)/10).toFixed(1);
     if(st && st.updatedAt){
-      const d=new Date(st.updatedAt).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-      $('#statsNote').textContent=`Stats from Roblox, updated weekly (last update ${d}).`;
+      $('#totalCcu').dataset.count=ccu;
+      const d=new Date(st.updatedAt).toLocaleString('en-US',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});
+      $('#statsNote').textContent=`Stats from Roblox, updated about every 30 minutes (last update ${d}). CCU = players in game at that moment.`;
     }
   }catch(e){ /* keep the built-in numbers */ }
 }
+$('#gamesShipped').dataset.count = GAMES.length;
 const statsReady = loadStats();
 
 const genres = ['All', ...new Set(GAMES.map(g=>g.g))];

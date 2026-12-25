@@ -2,7 +2,7 @@ name: Update game stats
 
 on:
   schedule:
-    - cron: "0 9 * * 1"   # every Monday, 09:00 UTC
+    - cron: "7,37 * * * *"   # every 30 minutes, away from the busy top of the hour (GitHub may run it late)
   workflow_dispatch:       # "Run workflow" button in the Actions tab
 
 # No rights by default; the one job below asks for the single right it needs.
@@ -38,6 +38,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Weekly game stats update"
+            git commit -m "Game stats update"
+            git pull --rebase
             git push
           fi

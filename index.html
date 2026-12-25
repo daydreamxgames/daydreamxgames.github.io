@@ -114,8 +114,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes rise{to{opacity:1;transform:none}}
 .hero .lead{margin-top:26px}
 .hero-cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px;max-width:560px}
-.stat{padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px;max-width:660px}
+.stat{padding:18px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
 .stat b{display:block;font-family:var(--display);font-weight:900;font-style:italic;font-stretch:115%;font-size:clamp(26px,3vw,34px);line-height:1;letter-spacing:-.01em}
 .stat span{display:block;font-size:12px;color:var(--muted);margin-top:8px;font-weight:600;letter-spacing:.04em}
 
@@ -162,12 +162,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .feature-body{padding:44px;display:flex;flex-direction:column;justify-content:center}
 .feature-body h3{font-size:clamp(30px,3.6vw,46px)}
 .feature-body p{color:var(--muted);margin-top:14px}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:30px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:30px 0}
 .kpi{padding:16px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
 .kpi b{display:block;font-family:var(--display);font-weight:900;font-style:italic;font-stretch:112%;font-size:26px;line-height:1}
 .kpi span{font-size:12px;color:var(--muted);font-weight:600}
 .tag{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(6,6,11,.7);border:1px solid var(--line-2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .tag .live{width:7px;height:7px;border-radius:50%;background:#5ef2a0;box-shadow:0 0 10px #5ef2a0}
+.ccu .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5ef2a0;box-shadow:0 0 10px #5ef2a0;margin-right:6px;vertical-align:1px}
+.game .sub .ccu.on{color:#5ef2a0}
+.game .sub .ccu:not(.on) .live{background:var(--dim);box-shadow:none}
 
 /* ---------- portfolio ---------- */
 .filters{display:flex;gap:8px;flex-wrap:wrap}
@@ -305,13 +308,13 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;position:relative;ov
 @media (max-width:620px){
   .wrap{padding:0 16px}
   .services,.games{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(3,1fr);gap:8px}
+  .stats{grid-template-columns:1fr 1fr;gap:8px}
   .stat{padding:14px 12px}
   .stack{height:330px}
   .stack .card{width:180px}
   .stack .c2{top:40px}.stack .c3{top:130px;left:16%}
   .feature-body,.cta-card,form.card,.step-panel{padding:26px}
-  .kpis{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .kpis{gap:8px}
   .kpi{padding:12px}.kpi b{font-size:20px}
   .panel ul{grid-template-columns:1fr}
   .row{grid-template-columns:1fr}
@@ -387,15 +390,16 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;position:relative;ov
       </div>
       <div class="stats">
         <div class="stat"><b data-count="1.8" data-suffix="M+" data-dec="1">0</b><span>Total visits</span></div>
-        <div class="stat"><b data-count="12" data-suffix="">0</b><span>Games shipped</span></div>
+        <div class="stat"><b id="gamesShipped" data-count="14">0</b><span>Games shipped</span></div>
         <div class="stat"><b data-count="6.4" data-suffix="K+" data-dec="1">0</b><span>Favorites</span></div>
+        <div class="stat"><b id="totalCcu">–</b><span class="ccu"><i class="live"></i>Current CCU</span></div>
       </div>
     </div>
 
     <div class="stack" id="stack" aria-hidden="true">
       <div class="card c1"><div class="float"><img src="assets/games/9916557889-icon.webp" alt=""><div class="meta">Hunt a Brainrot <em>184K</em></div></div></div>
       <div class="card c2"><div class="float d2"><img src="assets/games/8585667092-icon.webp" alt=""><div class="meta">A Monorail Ride <em>1.3M</em></div></div></div>
-      <div class="card c3"><div class="float d3"><img src="assets/games/10774546125-icon.webp" alt=""><div class="meta">Eat the Giant Cheese <em>New</em></div></div></div>
+      <div class="card c3"><div class="float d3"><img src="assets/games/10774546125-icon.webp" alt=""><div class="meta">Eat the Giant Cheese <em>41K</em></div></div></div>
       <svg class="sparkle" style="width:34px;height:34px;top:0;right:30%"><use href="#star"/></svg>
       <svg class="sparkle" style="width:18px;height:18px;bottom:60px;left:2%;animation-delay:-1.2s"><use href="#star"/></svg>
       <svg class="sparkle" style="width:24px;height:24px;bottom:20px;right:8%;animation-delay:-2.4s"><use href="#star"/></svg>
@@ -465,6 +469,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;position:relative;ov
           <div class="kpi"><b id="kpiVisits">1.37M</b><span>Visits</span></div>
           <div class="kpi"><b id="kpiRate">80%</b><span>Like ratio</span></div>
           <div class="kpi"><b id="kpiFavs">4.8K</b><span>Favorites</span></div>
+          <div class="kpi"><b id="kpiCcu">–</b><span class="ccu"><i class="live"></i>Current CCU</span></div>
         </div>
         <div><a class="btn btn-primary" href="https://www.roblox.com/games/84994213239994/A-Monorail-Ride" target="_blank" rel="noopener">Play on Roblox <svg class="arr" width="16" height="16"><use href="#arrow"/></svg></a></div>
       </div>
@@ -474,7 +479,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;position:relative;ov
       <div class="filters" id="filters" role="tablist" aria-label="Filter games"></div>
     </div>
     <div class="games" id="gameGrid"></div>
-    <p class="note" id="statsNote">Stats from Roblox, updated every week.</p>
+    <p class="note" id="statsNote">Stats from Roblox, updated about every 30 minutes.</p>
   </div>
 </section>
 
