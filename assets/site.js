@@ -34,11 +34,11 @@ const $ = (s,el=document)=>el.querySelector(s), $$ = (s,el=document)=>[...el.que
 const grid = $('#gameGrid');
 grid.innerHTML = GAMES.map(g=>`
   <a class="game reveal" data-genre="${g.g}" href="https://www.roblox.com/games/${g.p}/${g.s}" target="_blank" rel="noopener" aria-label="Play ${g.n} on Roblox">
-    <div class="thumb"><img src="assets/games/${g.u}-thumb.webp" alt="" loading="lazy"><span class="tag">${g.badge?'<span class="live"></span>'+g.badge+' · ':''}${g.g}</span></div>
+    <div class="thumb"><img src="assets/games/${g.u}-thumb.webp" alt="" loading="lazy"></div>
     <span class="play"><svg><use href="#play"/></svg></span>
     <div class="info">
       <img class="icon" src="assets/games/${g.u}-icon.webp" alt="" loading="lazy">
-      <div><h3>${g.n}</h3><div class="sub"><span><svg><use href="#eye"/></svg><span data-visits="${g.u}">${fmt(g.v)}</span> visits</span><span><svg><use href="#heart"/></svg><span data-favs="${g.u}">${fmt(g.f)}</span></span><span class="ccu"><i class="live"></i><span data-ccu="${g.u}">–</span> CCU</span></div></div>
+      <div><div class="genre">${g.g}${g.badge?' · '+g.badge:''}</div><h3>${g.n}</h3><div class="sub"><span><svg><use href="#eye"/></svg><span data-visits="${g.u}">${fmt(g.v)}</span> visits</span><span><svg><use href="#heart"/></svg><span data-favs="${g.u}">${fmt(g.f)}</span></span><span class="ccu"><i class="live"></i><span data-ccu="${g.u}">–</span> CCU</span></div></div>
     </div>
   </a>`).join('');
 
@@ -51,8 +51,8 @@ async function loadStats(){
       const s = st && st.games && st.games[g.u];
       if(s){ g.v=s.visits; g.f=s.favorites; ccu+=s.playing; const c=$(`[data-ccu="${g.u}"]`); c.textContent=fmt(s.playing); c.parentElement.classList.toggle('on',s.playing>0); }
       visits+=g.v; favs+=g.f;
-      const v=$(`[data-visits="${g.u}"]`), f=$(`[data-favs="${g.u}"]`);
-      if(v) v.textContent=fmt(g.v);
+      const f=$(`[data-favs="${g.u}"]`);
+      $$(`[data-visits="${g.u}"]`).forEach(v=>v.textContent=fmt(g.v));
       if(f) f.textContent=fmt(g.f);
       if(g.u===8585667092){
         $('#kpiVisits').textContent=fmt(g.v); $('#kpiFavs').textContent=fmt(g.f);
@@ -86,47 +86,13 @@ filters.addEventListener('click', e=>{
   });
 });
 
-/* card tilt */
-if(!reduce && matchMedia('(hover:hover)').matches){
-  $$('.game').forEach(c=>{
-    c.addEventListener('mousemove',e=>{
-      const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      c.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-4px)`;
-    });
-    c.addEventListener('mouseleave',()=>c.style.transform='');
-  });
-  $$('.svc').forEach(c=>c.addEventListener('mousemove',e=>{
-    const r=c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px');
-  }));
-  const stack=$('#stack');
-  window.addEventListener('mousemove',e=>{
-    const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
-    $$('.card',stack).forEach((c,i)=>{const d=(i+1)*10; c.style.translate=`${x*d}px ${y*d}px`});
-  },{passive:true});
-}
-
-/* ----- marquee ----- */
-const words=['Simulators','Obbies','Horror','Tower Defense','Combat','Idle','Merge','Live Ops','Game Design','Full-Stack Luau','Monetization'];
-const chunk=words.map(w=>`<span>${w}<svg><use href="#star"/></svg></span>`).join('');
-$('#marquee').innerHTML=chunk+chunk;
-
 /* ----- process tabs ----- */
 const steps=$$('.step'), panels=$$('.panel');
-let stepTimer, stepIdx=0;
 function setStep(i){
-  stepIdx=i;
   steps.forEach((s,j)=>{s.classList.toggle('active',j===i);s.setAttribute('aria-selected',j===i)});
   panels.forEach((p,j)=>p.classList.toggle('active',j===i));
-  $('#bigNum').textContent=String(i+1).padStart(2,'0');
 }
-steps.forEach((s,i)=>s.addEventListener('click',()=>{setStep(i);clearInterval(stepTimer)}));
-if(!reduce){
-  const po=new IntersectionObserver(([en])=>{
-    clearInterval(stepTimer);
-    if(en.isIntersecting) stepTimer=setInterval(()=>setStep((stepIdx+1)%steps.length),6000);
-  },{threshold:.4});
-  po.observe($('#process'));
-}
+steps.forEach((s,i)=>s.addEventListener('click',()=>{setStep(i)}));
 
 /* ----- reveal + counters ----- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
@@ -146,8 +112,8 @@ Promise.race([statsReady, new Promise(r=>setTimeout(r,1200))]).then(()=>setTimeo
 
 /* ----- nav ----- */
 const nav=$('#nav'), menuBtn=$('#menuBtn');
-addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
 menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded',false);menuBtn.focus()}});
 $$('#mobileMenu a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded',false)}));
 
 /* ----- copy discord + toast ----- */
@@ -179,17 +145,3 @@ $('#contactForm').addEventListener('submit',async e=>{
 });
 
 $('#year').textContent=new Date().getFullYear();
-
-/* ----- starfield ----- */
-(function(){
-  const c=$('#stars'), x=c.getContext('2d'); let w,h,stars=[],dpr=Math.min(devicePixelRatio||1,2);
-  function size(){w=c.width=innerWidth*dpr;h=c.height=innerHeight*dpr;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
-    const n=Math.round(innerWidth*innerHeight/9000);
-    stars=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,r:(Math.random()*1.1+.2)*dpr,p:Math.random()*6.28,s:.4+Math.random()*1.2}));}
-  function draw(t){
-    x.clearRect(0,0,w,h);
-    for(const s of stars){const a=.25+.55*(.5+.5*Math.sin(s.p+t*.001*s.s));x.globalAlpha=a;x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill()}
-    if(!reduce) requestAnimationFrame(draw);
-  }
-  size(); addEventListener("resize",()=>{size(); if(reduce) draw(0)}); requestAnimationFrame(draw);
-})();
