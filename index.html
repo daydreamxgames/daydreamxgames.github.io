@@ -111,12 +111,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .showcase figcaption{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;font-size:14px;font-weight:600}
 .showcase figcaption span{color:var(--muted);white-space:nowrap}
 
-/* photos and game art stay black and white; a game shows its colors on hover */
-.showcase img,.feature-img img,.game img,.banner img,.avatar{filter:grayscale(1)}
-@media (hover:hover){
-  .feature-img img,.game img{transition:filter .3s}
-  .feature:hover .feature-img img,.game:hover img,.game:focus-visible img{filter:none}
-}
+/* team and partner photos are black and white; game art keeps its colors */
+.banner img,.avatar{filter:grayscale(1)}
 
 /* ---------- services ---------- */
 .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
