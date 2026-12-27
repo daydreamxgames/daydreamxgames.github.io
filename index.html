@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Security policy: only this site's own script and images may load; fonts come from Google Fonts.
      Adding a new outside script, embed or form endpoint means adding its origin here too. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://stats.tenfoldstudio.win; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Tenfold — Roblox Game Studio</title>
 <meta name="description" content="Tenfold is an independent Roblox development studio. We design, build and run games played by millions — simulators, obbies, horror, tower defense and more.">
@@ -433,7 +433,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;position:relative;ov
       <div class="filters" id="filters" role="tablist" aria-label="Filter games"></div>
     </div>
     <div class="games" id="gameGrid"></div>
-    <p class="note" id="statsNote">Stats from Roblox, updated about every 30 minutes.</p>
+    <p class="note" id="statsNote">Stats from Roblox.</p>
   </div>
 </section>
 
@@ -602,6 +602,6 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;position:relative;ov
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="assets/site.js?v=2"></script>
+<script src="assets/site.js?v=3"></script>
 </body>
 </html>

@@ -42,10 +42,19 @@ grid.innerHTML = GAMES.map(g=>`
     </div>
   </a>`).join('');
 
-/* ----- live stats: data/stats.json is refreshed about every 30 minutes by GitHub Actions ----- */
+/* ----- live stats ----- */
+/* Live numbers come from our Cloudflare Worker (worker/stats-worker.js); data/stats.json
+   (written every few hours by GitHub Actions) is the backup. */
+async function getStats(){
+  try{
+    const r = await fetch('https://stats.tenfoldstudio.win/',{signal:AbortSignal.timeout(4000)});
+    if(r.ok) return {...await r.json(), live:true};
+  }catch(e){ /* use the backup below */ }
+  return fetch('data/stats.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null);
+}
 async function loadStats(){
   try{
-    const st = await fetch('data/stats.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null);
+    const st = await getStats();
     let visits=0, favs=0, ccu=0;
     for(const g of GAMES){
       const s = st && st.games && st.games[g.u];
@@ -66,7 +75,7 @@ async function loadStats(){
     if(st && st.updatedAt){
       $('#totalCcu').dataset.count=ccu;
       const d=new Date(st.updatedAt).toLocaleString('en-US',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});
-      $('#statsNote').textContent=`Stats from Roblox, updated about every 30 minutes (last update ${d}). CCU = players in game at that moment.`;
+      $('#statsNote').textContent=`${st.live?'Live stats from Roblox, refreshed about every 5 minutes':'Stats from Roblox'} (last update ${d}). CCU = players in game at that moment.`;
     }
   }catch(e){ /* keep the built-in numbers */ }
 }
@@ -108,7 +117,9 @@ function count(el){
     if(k<1) requestAnimationFrame(tick);
   })(t0);
 }
-Promise.race([statsReady, new Promise(r=>setTimeout(r,1200))]).then(()=>setTimeout(()=>$$('[data-count]').forEach(count),200));
+let counted=false;
+Promise.race([statsReady, new Promise(r=>setTimeout(r,1200))]).then(()=>setTimeout(()=>{counted=true;$$('[data-count]').forEach(count)},200));
+statsReady.then(()=>{ if(counted) $$('[data-count]').forEach(count) }); // slow connection: show the late numbers too
 
 /* ----- nav ----- */
 const nav=$('#nav'), menuBtn=$('#menuBtn');
