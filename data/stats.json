@@ -1,22 +1,22 @@
 {
-  "updatedAt": "2026-12-31T12:11:59Z",
+  "updatedAt": "2026-12-31T20:12:24Z",
   "games": {
     "8585667092": {
-      "visits": 1390677,
+      "visits": 1390749,
       "favorites": 4897,
       "playing": 0,
       "upVotes": 2756,
       "downVotes": 684
     },
     "9916557889": {
-      "visits": 184776,
+      "visits": 184778,
       "favorites": 295,
       "playing": 0,
       "upVotes": 117,
       "downVotes": 55
     },
     "10319306193": {
-      "visits": 143012,
+      "visits": 143013,
       "favorites": 416,
       "playing": 0,
       "upVotes": 73,
@@ -30,7 +30,7 @@
       "downVotes": 1
     },
     "10770538710": {
-      "visits": 28071,
+      "visits": 28073,
       "favorites": 76,
       "playing": 0,
       "upVotes": 11,
@@ -65,7 +65,7 @@
       "downVotes": 5
     },
     "10764652629": {
-      "visits": 9896,
+      "visits": 9897,
       "favorites": 210,
       "playing": 0,
       "upVotes": 22,
@@ -86,17 +86,17 @@
       "downVotes": 2
     },
     "10782162466": {
-      "visits": 81552,
-      "favorites": 154,
-      "playing": 20,
+      "visits": 83074,
+      "favorites": 156,
+      "playing": 28,
       "upVotes": 20,
       "downVotes": 40
     },
     "10769628175": {
-      "visits": 79665,
-      "favorites": 2011,
-      "playing": 19,
-      "upVotes": 59,
+      "visits": 81645,
+      "favorites": 2064,
+      "playing": 87,
+      "upVotes": 63,
       "downVotes": 49
     }
   }
